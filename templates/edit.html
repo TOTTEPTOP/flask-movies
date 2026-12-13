@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактировать фильм</title>
+</head>
+<body>
+    <h1>Редактировать фильм</h1>
+    <form method="post" action="{{ url_for('update', movie_id=movie.id) }}">
+        <p>Название: <input type="text" name="title" value="{{ movie.title }}" required></p>
+        <p>Год: <input type="number" name="year" value="{{ movie.year }}" required></p>
+        <p>Жанр: <input type="text" name="genre" value="{{ movie.genre }}" required></p>
+        <button type="submit">Обновить</button>
+        <a href="{{ url_for('index') }}">Отмена</a>
+    </form>
+</body>
+</html>
